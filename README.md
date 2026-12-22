@@ -13,7 +13,7 @@
 
 ### About me
 
-- 💼 Frontend Developer at **CIGAM (Senior)**, building a high-traffic web ERP in React + TypeScript and helping migrate it to a microfrontend architecture
+- 💼 Frontend Developer at **CIGAM – Software de Gestão**, building a high-traffic web ERP in React + TypeScript and helping migrate it to a microfrontend architecture
 - 📱 Freelance mobile work: React Native apps for iOS and Android (Expo/EAS and bare), store publishing and in-app purchases with Apple IAP and Google Play Billing
 - 🔧 Comfortable across the stack when needed: Node.js and NestJS APIs, REST and GraphQL
 - 🎓 MBA in Frontend Engineering (FIAP)
@@ -43,7 +43,11 @@
 ### GitHub activity
 
 <p align="center">
-  <img src="github-metrics.svg" alt="GitHub metrics"/>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="stats-dark.svg"/>
+    <source media="(prefers-color-scheme: light)" srcset="stats-light.svg"/>
+    <img alt="GitHub stats" src="stats-light.svg"/>
+  </picture>
 </p>
 
 <p align="center">
