@@ -174,7 +174,7 @@ def render(d, theme):
     for i, (name, (size, color)) in enumerate(langs):
         x = lx + i * col_w
         a(f'<circle cx="{x + 5}" cy="{ly - 4}" r="5" fill="{color}"/>')
-        a(f'<text x="{x + 16}" y="{ly}" font-size="13" fill="{t["text"]}">{escape(name)} <tspan fill="{t["muted"]}">{(f"{100 * size / total:.0f}%" if 100 * size / total >= 1 else "<1%")}</tspan></text>')
+        a(f'<text x="{x + 16}" y="{ly}" font-size="13" fill="{t["text"]}">{escape(name)} <tspan fill="{t["muted"]}">{(f"{100 * size / total:.0f}%" if 100 * size / total >= 1 else "&lt;1%")}</tspan></text>')
 
     # contribution calendar
     y = ly + 40
@@ -228,6 +228,9 @@ if __name__ == "__main__":
     data = mock() if "--mock" in sys.argv else fetch()
     outdir = sys.argv[sys.argv.index("--out") + 1] if "--out" in sys.argv else "."
     for theme in THEMES:
+        svg = render(data, theme)
+        import xml.dom.minidom
+        xml.dom.minidom.parseString(svg)  # aborta se o SVG estiver malformado
         with open(os.path.join(outdir, f"stats-{theme}.svg"), "w") as f:
-            f.write(render(data, theme))
+            f.write(svg)
     print(f"commits={data['commits']} year={data['year_total']} prs={data['prs']} repos={data['repos']}")
