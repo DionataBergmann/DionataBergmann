@@ -174,7 +174,7 @@ def render(d, theme):
     for i, (name, (size, color)) in enumerate(langs):
         x = lx + i * col_w
         a(f'<circle cx="{x + 5}" cy="{ly - 4}" r="5" fill="{color}"/>')
-        a(f'<text x="{x + 16}" y="{ly}" font-size="13" fill="{t["text"]}">{escape(name)} <tspan fill="{t["muted"]}">{100 * size / total:.0f}%</tspan></text>')
+        a(f'<text x="{x + 16}" y="{ly}" font-size="13" fill="{t["text"]}">{escape(name)} <tspan fill="{t["muted"]}">{(f"{100 * size / total:.0f}%" if 100 * size / total >= 1 else "<1%")}</tspan></text>')
 
     # contribution calendar
     y = ly + 40
@@ -186,13 +186,17 @@ def render(d, theme):
     grid_w = len(weeks) * (cell + gap) - gap
     gx = pad + (W - 2 * pad - grid_w) / 2
     gy = y + 14
-    mx = max([c for w in weeks for c in w] + [1])
+    nonzero = sorted(c for w in weeks for c in w if c > 0)
 
-    def level(c):
+    def pct(p):
+        return nonzero[min(len(nonzero) - 1, int(p * len(nonzero)))] if nonzero else 1
+
+    q1, q2, q3 = pct(.25), pct(.5), pct(.75)
+
+    def level(c):  # quartis dos dias com contribuição, como o GitHub faz
         if c == 0:
             return 0
-        q = c / mx
-        return 1 if q <= .25 else 2 if q <= .5 else 3 if q <= .75 else 4
+        return 1 if c <= q1 else 2 if c <= q2 else 3 if c <= q3 else 4
 
     for wi, week in enumerate(weeks):
         offset = (7 - len(week)) if wi == 0 else 0
